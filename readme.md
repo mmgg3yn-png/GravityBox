@@ -74,3 +74,5 @@ GravityBox[NG] is base on [GravityBox[MM]][1] , the current version is beta and 
 [2]: https://github.com/rovo89/android_art
 [3]: https://github.com/abforce/xposed_art_n
 [4]: https://www.coolapk.com/apk/com.wrbug.gravitybox.nougat
+
+<!-- CI build trigger: GravityBox NG APK -->
