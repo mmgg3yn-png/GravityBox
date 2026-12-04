@@ -11,27 +11,31 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      # Current Android command-line tools require JDK 17.
       - name: Set up JDK 17 for Android SDK tools
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # The runner image already contains command-line tools. Avoid the
+      # deprecated "tools" package requested by setup-android@v3.
       - name: Install legacy Android SDK components
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-23" "build-tools;25.0.3"
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
+          test -n "$SDKMANAGER"
+          chmod +x "$SDKMANAGER"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses
+          set -o pipefail
+          "$SDKMANAGER" "platform-tools" "platforms;android-23" "build-tools;25.0.3"
 
-      # This 2017 project uses Android Gradle Plugin 2.3.3 / Gradle 3.3,
-      # which must run on Java 8.
       - name: Set up JDK 8 for legacy Gradle
         uses: actions/setup-java@v4
         with:
