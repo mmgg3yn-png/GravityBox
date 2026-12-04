@@ -30,7 +30,6 @@ jobs:
         run: |
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
           test -n "$SDKMANAGER"
-          chmod +x "$SDKMANAGER"
           set +o pipefail
           yes | "$SDKMANAGER" --licenses
           set -o pipefail
