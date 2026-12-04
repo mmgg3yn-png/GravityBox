@@ -12,6 +12,8 @@ buildscript {
 
 allprojects {
     repositories {
+        // Xposed API 82 is published in Appodeal's public Maven repository.
+        maven { url 'https://artifactory.appodeal.com/appodeal-public/' }
         maven { url 'https://maven.google.com' }
         jcenter()
         maven { url 'https://jitpack.io' }
