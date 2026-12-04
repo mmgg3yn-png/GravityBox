@@ -1,6 +1,7 @@
 // Top-level build file for the legacy GravityBox Nougat project.
 buildscript {
     repositories {
+        maven { url 'https://maven.aliyun.com/repository/jcenter' }
         maven { url 'https://maven.google.com' }
         jcenter()
     }
